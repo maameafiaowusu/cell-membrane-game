@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cell & Membrane Rescue — 6th Grade Science</title>
+<style>
+  :root {
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --glucose: #d97706;
+    --purple: #8b5cf6;
+    --text: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #dbeafe 0%, #dcfce7 100%);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .game-container {
+    position: relative;
+    background: var(--card);
+    width: 100%;
+    max-width: 860px;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.14);
+    padding: 24px;
+    border: 4px solid #60a5fa;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .shake {
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  /* Confetti / Reward Particles */
+  .particle {
+    position: absolute;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 50;
+    animation: floatUp 1.2s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-130px) scale(1.4) rotate(25deg); }
+  }
+
+  .rubric-box {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin: 14px auto;
+    text-align: left;
+    max-width: 680px;
+    font-size: 0.98rem;
+  }
+
+  .rubric-box h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary-dark);
+    text-align: center;
+  }
+
+  .rubric-box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.6;
+  }
+
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+
+  .topic-pill {
+    background: #f0fdf4;
+    border: 2px solid #34d399;
+    color: #065f46;
+    font-weight: bold;
+    font-size: 0.88rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px auto 8px;
+  }
+
+  .guide-btn {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 13px 22px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #6d28d9;
+    transition: transform 0.1s;
+  }
+
+  .guide-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #6d28d9;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 680px;
+    margin: 12px auto 8px;
+  }
+
+  @media (max-width: 640px) {
+    .diff-grid, .meters-row, .guide-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .diff-btn {
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: bold;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+
+  .diff-btn:hover { transform: translateY(-3px); }
+  .diff-btn.easy { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .diff-btn.med { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+  .diff-btn.hard { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+
+  .diff-sub {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: normal;
+    margin-top: 4px;
+  }
+
+  /* Field Guide Screen */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    text-align: left;
+    margin: 14px 0;
+  }
+
+  .guide-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px;
+  }
+
+  .guide-card h3 {
+    margin: 0 0 8px;
+    color: var(--primary-dark);
+    font-size: 1.08rem;
+  }
+
+  .guide-card p {
+    margin: 6px 0;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  /* Top HUD */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+    font-weight: bold;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hearts { color: var(--danger); font-size: 1.2rem; letter-spacing: 2px; }
+  .badge { background: #dbeafe; color: #1e40af; padding: 4px 11px; border-radius: 999px; font-size: 0.88rem; }
+  .topic-badge { background: #ede9fe; color: #5b21b6; border: 1.5px solid #a78bfa; padding: 4px 11px; border-radius: 999px; font-size: 0.88rem; }
+  .streak-badge {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1.5px solid #fb923c;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+  .glucose-score {
+    background: #fef3c7;
+    color: #b45309;
+    border: 2px solid #f59e0b;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .mini-help-btn {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 2px solid #a78bfa;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.86rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Power-Ups & Organelle Lab Strip */
+  .rewards-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  .lab-status {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .lab-icons {
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+  }
+
+  .powerup-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .powerup-btn {
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 0.84rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.12s;
+  }
+
+  .powerup-btn:hover:not(:disabled) {
+    background: #fef3c7;
+    transform: translateY(-2px);
+  }
+
+  .powerup-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: #cbd5e1;
+    color: #64748b;
+  }
+
+  .meters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 0.86rem;
+    font-weight: bold;
+  }
+
+  .meter-box {
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+
+  .bar-bg {
+    width: 100%;
+    height: 11px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+  }
+
+  .glucose-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #10b981);
+    transition: width 0.4s ease;
+  }
+
+  /* Countdown Timer Bar with Urgency Pulse */
+  .timer-wrap {
+    width: 100%;
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 2px solid #cbd5e1;
+    position: relative;
+  }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+    transition: width 0.1s linear;
+  }
+
+  .timer-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.74rem;
+    font-weight: bold;
+    color: #0f172a;
+    text-shadow: 0 0 4px rgba(255,255,255,0.9);
+  }
+
+  .urgent-pulse {
+    animation: urgentPulse 0.55s infinite alternate;
+    border-color: #ef4444 !important;
+  }
+  @keyframes urgentPulse {
+    from { box-shadow: 0 0 0 rgba(239, 68, 68, 0.2); }
+    to { box-shadow: 0 0 12px rgba(239, 68, 68, 0.75); }
+  }
+
+  /* Learning Clue + Crisis Card */
+  .crisis-box {
+    background: #fef3c7;
+    border: 3px dashed #f59e0b;
+    border-radius: 22px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .cell-avatar {
+    font-size: 3.2rem;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .bounce { animation: bounce 0.6s ease; }
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.25) rotate(-6deg); }
+    70% { transform: scale(0.95) rotate(6deg); }
+  }
+
+  .crisis-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #b45309;
+    margin: 4px 0;
+  }
+
+  .crisis-sub {
+    font-size: 1.02rem;
+    color: #78350f;
+    margin: 0 0 10px 0;
+    line-height: 1.45;
+  }
+
+  .clue-banner {
+    background: #ffffff;
+    border: 2px solid #60a5fa;
+    border-radius: 14px;
+    padding: 9px 12px;
+    font-size: 0.94rem;
+    color: #1e3a8a;
+    text-align: left;
+    line-height: 1.45;
+  }
+
+  .step-label {
+    font-size: 1.06rem;
+    font-weight: bold;
+    margin: 10px 0 8px;
+    color: #334155;
+  }
+
+  .grid-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  button.choice-btn {
+    background: #f1f5f9;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 11px 10px;
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button.choice-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  button.choice-btn.selected {
+    background: #dbeafe;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  }
+
+  button.choice-btn:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+
+  .emoji-big {
+    display: block;
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+  }
+
+  .hint-text {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: normal;
+    color: #475569;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  .send-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 13px 28px;
+    font-size: 1.12rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #059669;
+    transition: transform 0.1s;
+    margin-top: 4px;
+  }
+
+  .send-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #059669;
+  }
+
+  .send-btn:disabled {
+    background: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .next-btn {
+    background: var(--primary);
+    box-shadow: 0 5px 0 var(--primary-dark);
+    margin-left: 8px;
+  }
+
+  /* Reward Unlock Banner */
+  .reward-popup {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #fef3c7, #ede9fe);
+    border: 2.5px solid #f59e0b;
+    color: #78350f;
+    font-weight: bold;
+    font-size: 0.98rem;
+    animation: popIn 0.35s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 13px;
+    border-radius: 16px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.5;
+    display: none;
+    text-align: left;
+  }
+
+  .feedback.good { background: #d1fae5; color: #065f46; border: 2px solid #10b981; display: block; }
+  .feedback.bad { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; display: block; }
+
+  .cheat-drawer {
+    background: #f5f3ff;
+    border: 2px solid #a78bfa;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .summary-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 16px auto;
+    max-width: 580px;
+    font-size: 1.04rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .badges-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .trophy-chip {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.88rem;
+    font-weight: bold;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="game-container" id="game-box">
+  <!-- Start Screen -->
+  <div id="start-screen">
+    <div style="font-size: 3.5rem;">🧬🔬🎁⚡</div>
+    <h1 style="font-size: 2rem; color: var(--primary-dark); margin: 6px 0;">Cell &amp; Membrane Rescue</h1>
+    <p style="font-size: 1.06rem; color: #334155; margin-bottom: 6px;">
+      Beat the clock, rescue your cell, and unlock organelles, power-ups, and science trophies!
+    </p>
+
+    <div class="topic-pills">
+      <span class="topic-pill">1. Cell Structure</span>
+      <span class="topic-pill">2. Cell Function</span>
+      <span class="topic-pill">3. Cell Membranes</span>
+      <span class="topic-pill">4. Membrane Transport</span>
+    </div>
+
+    <div class="rubric-box">
+      <h3>🎮 How to Play, Learn &amp; Win Rewards</h3>
+      <ul>
+        <li><strong>Learn As You Play:</strong> Check the <strong>📖 Cell Field Guide</strong> anytime, and use the built-in <strong>💡 Learning Clues</strong> on each card to solve every crisis!</li>
+        <li><strong>Beat the Clock for Speed Rewards:</strong> Faster rescues earn extra <strong>🍬 Glucose</strong>, build your <strong>🔥 Combo Streak</strong>, and unlock <strong>🎁 Mystery Cell Rewards</strong> (Power-Ups, Organelle Upgrades &amp; Bonus Hearts)!</li>
+        <li><strong>Use Power-Ups Anytime:</strong> Spend earned <strong>ATP Power-Ups</strong> to ❄️ <em>Freeze Time (+10s)</em> or 🎯 <em>Eliminate 2 Wrong Choices</em>!</li>
+      </ul>
+    </div>
+
+    <div class="mode-buttons">
+      <button class="guide-btn" onclick="openFieldGuide()">📖 Open Cell Field Guide (1-Min Intro)</button>
+    </div>
+
+    <div class="step-label">Choose Your Challenge Pace:</div>
+    <div class="diff-grid">
+      <button class="diff-btn easy" onclick="startGame('easy')">
+        🌱 Junior Scientist
+        <span class="diff-sub">40s relaxed timer • Full clues • 8 rounds</span>
+      </button>
+      <button class="diff-btn med" onclick="startGame('intermediate')">
+        ⚡ Cell Explorer
+        <span class="diff-sub">25s action timer • Clues + hints • 8 rounds</span>
+      </button>
+      <button class="diff-btn hard" onclick="startGame('difficult')">
+        🔥 Turbo Cell Master
+        <span class="diff-sub">15s fast timer • 2x Glucose rewards • 8 rounds</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Field Guide Screen -->
+  <div id="guide-screen" class="hidden">
+    <div style="font-size: 2.8rem;">📖🔬</div>
+    <h1 style="font-size: 1.8rem; color: var(--primary-dark); margin: 4px 0;">6th Grade Cell Field Guide</h1>
+    <p style="font-size: 1rem; color: #334155; margin-bottom: 8px;">
+      Read these 4 quick cards—everything you need to unlock every reward is right here!
+    </p>
+
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>1. Cell Structure (The Parts)</h3>
+        <p>🔋 <strong>Mitochondrion:</strong> Bean-shaped power station with folded inner walls.</p>
+        <p>🧵 <strong>Rough ER:</strong> Folded tunnels covered in tiny ribosome dots that build proteins.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3>2. Cell Function (The Jobs)</h3>
+        <p>📦 <strong>Golgi Apparatus:</strong> The cell's post office—packs and ships proteins in bubble sacs.</p>
+        <p>♻️ <strong>Lysosome:</strong> The cleanup crew—breaks down old, broken cell parts and waste.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3>3. Cell Membranes (The Gatekeeper)</h3>
+        <p>🧱 <strong>Lipid Bilayer:</strong> Double layer of fats with an oily middle that blocks big/charged items.</p>
+        <p>🎛️ <strong>Cholesterol:</strong> Keeps the membrane flexible—not too stiff when cold, not too runny when hot.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3>4. Membrane Transport (Moving In &amp; Out)</h3>
+        <p>💨 <strong>Simple Diffusion:</strong> Tiny gases like <strong>Oxygen (O₂)</strong> slip straight through for free.</p>
+        <p>🚪 <strong>Facilitated Diffusion:</strong> Big sugars like <strong>Glucose</strong> use a protein doorway (no energy needed).</p>
+        <p>💧 <strong>Osmosis:</strong> <strong>Water (H₂O)</strong> moves across to balance thirst.</p>
+        <p>⚙️ <strong>Active Transport:</strong> Pumping <strong>Sodium (Na⁺)</strong> uphill takes <strong>ATP battery energy</strong>!</p>
+      </div>
+    </div>
+
+    <button class="send-btn" onclick="startGame('easy')">Got It! Start Junior Scientist 🌱</button>
+    <button class="send-btn next-btn" onclick="backToStart()">Back to Menu</button>
+  </div>
+
+  <!-- Main Gameplay Screen -->
+  <div id="play-screen" class="hidden">
+    <div class="hud">
+      <div class="hearts" id="hearts">❤️❤️❤️</div>
+      <div class="topic-badge" id="topic-badge">Topic</div>
+      <div class="streak-badge" id="streak-badge">🔥 Streak: 0</div>
+      <button class="mini-help-btn" onclick="toggleCheatSheet()">📖 Quick Clue</button>
+      <div class="glucose-score" id="glucose-label">🍬 Glucose: 0</div>
+    </div>
+
+    <!-- Rewards & Power-Ups Strip -->
+    <div class="rewards-bar">
+      <div class="lab-status">
+        <span>🧬 My Cell Lab:</span>
+        <span class="lab-icons" id="lab-icons">🧫 (Empty — rescue rounds to build!)</span>
+      </div>
+      <div class="powerup-group">
+        <button class="powerup-btn" id="btn-freeze" onclick="useTimeFreeze()" title="Add +10 seconds to the timer">
+          ❄️ +10s Freeze (<span id="count-freeze">1</span>)
+        </button>
+        <button class="powerup-btn" id="btn-fifty" onclick="useEliminate()" title="Remove 2 wrong choices">
+          🎯 50/50 Hint (<span id="count-fifty">1</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mini Cheat Sheet -->
+    <div id="cheat-drawer" class="cheat-drawer hidden">
+      <strong>Quick Cell Cheat Sheet:</strong><br/>
+      • <strong>Cell Structure &amp; Function:</strong> Mitochondrion = makes ATP energy | Rough ER = makes proteins | Golgi = packs &amp; ships | Lysosome = recycles waste.<br/>
+      • <strong>Cell Membranes:</strong> Lipid Bilayer = blocks big/charged things | Cholesterol = keeps membrane flexible in hot &amp; cold.<br/>
+      • <strong>Transport:</strong> Oxygen (O₂) = Simple Diffusion | Glucose = Facilitated Diffusion (protein door) | Water = Osmosis | Sodium (Na⁺) uphill = Active Transport (uses ATP).
+    </div>
+
+    <div class="meters-row">
+      <div class="meter-box">
+        <span id="progress-text">Round 1 of 8</span>
+        <div class="bar-bg"><div class="progress-fill" id="progress-bar"></div></div>
+      </div>
+      <div class="meter-box">
+        <span id="glucose-meter-text">Cell Power Level: 0%</span>
+        <div class="bar-bg"><div class="glucose-fill" id="glucose-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="timer-wrap" id="timer-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+      <span class="timer-label" id="timer-label">40.0s</span>
+    </div>
+
+    <div class="crisis-box">
+      <div class="cell-avatar" id="cell-face">😰</div>
+      <div class="crisis-title" id="crisis-title">Cellular Alert!</div>
+      <p class="crisis-sub" id="crisis-desc">Read the clue below to help your cell!</p>
+      <div class="clue-banner" id="clue-banner">💡 <strong>Science Clue:</strong> ...</div>
+    </div>
+
+    <div class="step-label" id="step1-label">Step 1: Pick the Cell Part or Molecule</div>
+    <div class="grid-buttons" id="step1-choices"></div>
+
+    <div class="step-label" id="step2-label">Step 2: Pick Its Job or How It Crosses</div>
+    <div class="grid-buttons" id="step2-choices"></div>
+
+    <div>
+      <button class="send-btn" id="submit-btn" onclick="submitAnswer()" disabled>Rescue Cell Now 🚀</button>
+      <button class="send-btn next-btn hidden" id="next-btn" onclick="nextRound()">Next Round ➡️</button>
+    </div>
+
+    <!-- Reward Unlock Banner -->
+    <div class="reward-popup hidden" id="reward-popup"></div>
+
+    <div class="feedback" id="feedback-box"></div>
+  </div>
+
+  <!-- End Screen -->
+  <div id="end-screen" class="hidden">
+    <div style="font-size: 4rem;" id="end-emoji">🎉🧬🏆</div>
+    <h1 style="font-size: 2rem; color: var(--primary-dark); margin: 8px 0;" id="end-title">Cell Rescued!</h1>
+    <p style="font-size: 1.05rem; color: #334155;" id="end-subtitle">Awesome job keeping your cell healthy and unlocking science rewards!</p>
+
+    <div class="summary-card" id="end-summary"></div>
+
+    <button class="send-btn" onclick="resetToStart()">Play Again 🔄</button>
+  </div>
+</div>
+
+<script>
+  const DIFFICULTIES = {
+    easy: { label: "🌱 Junior Scientist", time: 40, rounds: 8, hintMode: "full", showClue: true, mult: 1 },
+    intermediate: { label: "⚡ Cell Explorer", time: 25, rounds: 8, hintMode: "short", showClue: true, mult: 1.25 },
+    difficult: { label: "🔥 Turbo Cell Master", time: 15, rounds: 8, hintMode: "none", showClue: false, mult: 2 }
+  };
+
+  const STEP1_POOL = [
+    { id: "oxygen", name: "Oxygen (O₂)", emoji: "🫧", fullHint: "Tiny gas the cell breathes in", shortHint: "Tiny gas" },
+    { id: "glucose", name: "Glucose Sugar", emoji: "🍬", fullHint: "Big sweet fuel molecule", shortHint: "Big sugar" },
+    { id: "water", name: "Water (H₂O)", emoji: "💦", fullHint: "Liquid that keeps cells hydrated", shortHint: "Cell water" },
+    { id: "sodium", name: "Sodium (Na⁺)", emoji: "⚡", fullHint: "Charged salt particle", shortHint: "Charged particle" },
+    { id: "mitochondria", name: "Mitochondrion", emoji: "🔋", fullHint: "Powerhouse with folded inner walls", shortHint: "Cell powerhouse" },
+    { id: "rough_er", name: "Rough ER", emoji: "🧵", fullHint: "Tunnels dotted with ribosomes", shortHint: "Ribosome tunnels" },
+    { id: "golgi", name: "Golgi Apparatus", emoji: "📦", fullHint: "Flat sacs that pack & ship", shortHint: "Packing sacs" },
+    { id: "bilayer", name: "Lipid Bilayer", emoji: "🧱", fullHint: "Double layer of fats framing the cell", shortHint: "Double fat layer" },
+    { id: "cholesterol", name: "Cholesterol", emoji: "🎛️", fullHint: "Helper lipids tucked inside the membrane", shortHint: "Membrane helper" },
+    { id: "lysosome", name: "Lysosome", emoji: "♻️", fullHint: "Bubble full of cleanup enzymes", shortHint: "Cleanup bubble" }
+  ];
+
+  const STEP2_OPTIONS = [
+    { id: "slip", name: "Simple Diffusion", emoji: "💨", fullHint: "Slips straight through the membrane with no help", shortHint: "Slips right through" },
+    { id: "channel", name: "Facilitated Diffusion", emoji: "🚪", fullHint: "Walks through a protein doorway (no energy needed)", shortHint: "Uses protein door" },
+    { id: "osmosis", name: "Osmosis", emoji: "💧", fullHint: "Water moves across to balance thirst", shortHint: "Water movement" },
+    { id: "active", name: "Active Transport", emoji: "⚙️", fullHint: "Uses ATP battery energy to pump uphill", shortHint: "Uses ATP energy" },
+    { id: "atp_synth", name: "Makes ATP Energy", emoji: "⚡", fullHint: "Turns food & oxygen into usable cell power", shortHint: "Creates cell power" },
+    { id: "protein_fold", name: "Builds & Folds Proteins", emoji: "🧬", fullHint: "Ribosomes assemble and shape new proteins", shortHint: "Makes proteins" },
+    { id: "sorting_pack", name: "Packs & Ships Cargo", emoji: "🏷️", fullHint: "Labels proteins and sends them in bubble sacs", shortHint: "Sorts & ships" },
+    { id: "hydrophobic_barrier", name: "Blocks Big/Charged Items", emoji: "🛡️", fullHint: "Oily middle acts like a selective security fence", shortHint: "Selective barrier" },
+    { id: "fluidity_buffer", name: "Keeps Membrane Flexible", emoji: "🌡️", fullHint: "Stops membrane from freezing or melting", shortHint: "Controls flexibility" },
+    { id: "autophagy_digestion", name: "Breaks Down Waste", emoji: "🧪", fullHint: "Digests old cell parts so they can be reused", shortHint: "Recycles waste" }
+  ];
+
+  const SCENARIOS = [
+    // Topic 1: Cell Structure
+    {
+      topic: "Cell Structure",
+      face: "🔋",
+      title: "Power Station Check!",
+      desc: "The cell is running low on usable energy! Which bean-shaped organelle has folded inner walls to make power?",
+      clue: "Look for the 'powerhouse' organelle (Mitochondrion) and match it with making ATP energy.",
+      rewardIcon: "🔋",
+      rewardName: "Super Mitochondrion Upgrade",
+      step1: "mitochondria",
+      step2: "atp_synth",
+      explanation: "Great job! The <strong>Mitochondrion</strong> is the cell's power station—its folded inner walls give it extra space to make <strong>ATP energy</strong>."
+    },
+    {
+      topic: "Cell Structure",
+      face: "🧵",
+      title: "Protein Factory Tunnels!",
+      desc: "Tiny dots called ribosomes are sitting on folded membrane tunnels building new proteins. Which structure is this?",
+      clue: "Ribosome-dotted tunnels are called the <strong>Rough ER</strong>, and their job is building and folding proteins.",
+      rewardIcon: "🧵",
+      rewardName: "Turbo Ribosome Assembly",
+      step1: "rough_er",
+      step2: "protein_fold",
+      explanation: "Spot on! The <strong>Rough ER</strong> is covered in ribosomes that <strong>build and fold proteins</strong> for the cell."
+    },
+
+    // Topic 2: Cell Function
+    {
+      topic: "Cell Function",
+      face: "📦",
+      title: "The Cell's Post Office!",
+      desc: "Freshly made proteins need to be labeled, packed into little bubble sacs, and shipped out. Who does this job?",
+      clue: "Think of stacked pancakes that act like a shipping center: the <strong>Golgi Apparatus</strong>!",
+      rewardIcon: "📦",
+      rewardName: "Express Golgi Delivery",
+      step1: "golgi",
+      step2: "sorting_pack",
+      explanation: "Awesome! The <strong>Golgi Apparatus</strong> acts like a post office—it <strong>packs and ships cargo</strong> to the right places."
+    },
+    {
+      topic: "Cell Function",
+      face: "♻️",
+      title: "Cleanup Crew Needed!",
+      desc: "Old, worn-out cell parts are piling up. Which cleanup bubble uses digestive enzymes to recycle them?",
+      clue: "Lysosomes work like a recycling bin that <strong>breaks down waste</strong> inside the cell.",
+      rewardIcon: "♻️",
+      rewardName: "Eco-Lysosome Recycler",
+      step1: "lysosome",
+      step2: "autophagy_digestion",
+      explanation: "Nice work! A <strong>Lysosome</strong> is a cleanup sac full of enzymes that <strong>breaks down waste</strong> and worn-out parts."
+    },
+
+    // Topic 3: Cell Membranes
+    {
+      topic: "Cell Membranes",
+      face: "🧱",
+      title: "Security Fence Around the Cell!",
+      desc: "What forms the double-layered wall around the cell that keeps big or charged particles from sneaking in?",
+      clue: "The cell's outer skin is a double layer of fats (<strong>Lipid Bilayer</strong>) with an oily middle that blocks big/charged items.",
+      rewardIcon: "🛡️",
+      rewardName: "Reinforced Lipid Shield",
+      step1: "bilayer",
+      step2: "hydrophobic_barrier",
+      explanation: "You got it! The <strong>Lipid Bilayer</strong> has an oily inside layer that <strong>blocks big and charged items</strong> while letting tiny uncharged things pass."
+    },
+    {
+      topic: "Cell Membranes",
+      face: "🌡️",
+      title: "Too Hot or Too Cold!",
+      desc: "When temperatures change, what helper molecule inside the membrane keeps it from getting too stiff or too runny?",
+      clue: "<strong>Cholesterol</strong> sits between the membrane fats like a temperature buffer to keep the membrane flexible.",
+      rewardIcon: "🌡️",
+      rewardName: "All-Weather Membrane Stabilizer",
+      step1: "cholesterol",
+      step2: "fluidity_buffer",
+      explanation: "Correct! <strong>Cholesterol</strong> wedged inside the membrane <strong>keeps the membrane flexible</strong> in both cold and warm temperatures."
+    },
+
+    // Topic 4: Membrane Transport
+    {
+      topic: "Membrane Transport",
+      face: "😰",
+      title: "The Cell Needs to Breathe!",
+      desc: "There is plenty of tiny Oxygen gas outside the cell and very little inside. How does it get in?",
+      clue: "<strong>Oxygen (O₂)</strong> is tiny and has no charge, so it slips straight through the membrane via <strong>Simple Diffusion</strong>!",
+      rewardIcon: "🫧",
+      rewardName: "O₂ Oxygen Boost",
+      step1: "oxygen",
+      step2: "slip",
+      explanation: "Yes! <strong>Oxygen (O₂)</strong> is so small that it crosses right through the lipid bilayer by <strong>Simple Diffusion</strong>—no doorway or energy needed."
+    },
+    {
+      topic: "Membrane Transport",
+      face: "🥱",
+      title: "Sweet Fuel Delivery!",
+      desc: "The cell wants big Glucose sugar molecules from outside, but they are too big to squeeze through the fat layer.",
+      clue: "Big <strong>Glucose Sugar</strong> needs a helpful protein tunnel to cross without spending energy: <strong>Facilitated Diffusion</strong>!",
+      rewardIcon: "🚪",
+      rewardName: "Golden GLUT Protein Gate",
+      step1: "glucose",
+      step2: "channel",
+      explanation: "Way to go! <strong>Glucose Sugar</strong> is too big to slip through fats, so it uses a special protein doorway in <strong>Facilitated Diffusion</strong>."
+    },
+    {
+      topic: "Membrane Transport",
+      face: "🌵",
+      title: "Thirsty Cell Alert!",
+      desc: "The outside fluid is super salty, pulling moisture out of the cell. Which molecule moves to balance water levels?",
+      clue: "The movement of <strong>Water (H₂O)</strong> across a membrane has its own special name: <strong>Osmosis</strong>!",
+      rewardIcon: "💧",
+      rewardName: "Aquaporin Water Fountain",
+      step1: "water",
+      step2: "osmosis",
+      explanation: "Nailed it! <strong>Water (H₂O)</strong> moves across the membrane through water channels in a process called <strong>Osmosis</strong>."
+    },
+    {
+      topic: "Membrane Transport",
+      face: "🚨",
+      title: "Pumping Uphill Takes Power!",
+      desc: "The cell needs to push charged Sodium particles OUT from low concentration to high concentration.",
+      clue: "Pushing <strong>Sodium (Na⁺)</strong> uphill against the crowd requires battery energy (ATP): <strong>Active Transport</strong>!",
+      rewardIcon: "⚙️",
+      rewardName: "ATP Turbo Ion Pump",
+      step1: "sodium",
+      step2: "active",
+      explanation: "Brilliant! Pushing <strong>Sodium (Na⁺)</strong> from low to high concentration is like rolling a ball uphill—it needs ATP energy in <strong>Active Transport</strong>."
+    }
+  ];
+
+  let state = {
+    diffKey: "easy",
+    roundIndex: 0,
+    roundsList: [],
+    hearts: 3,
+    glucose: 0,
+    streak: 0,
+    bestStreak: 0,
+    correctCount: 0,
+    topicStats: {},
+    unlockedItems: [],
+    trophies: [],
+    freezes: 1,
+    fifties: 1,
+    fiftyUsedThisRound: false,
+    selectedStep1: null,
+    selectedStep2: null,
+    timeLeft: 40,
+    maxRoundTime: 40,
+    timerId: null,
+    roundLocked: false
+  };
+
+  function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function spawnParticles(emojis) {
+    const box = document.getElementById("game-box");
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "particle";
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = (15 + Math.random() * 70) + "%";
+      span.style.top = (45 + Math.random() * 35) + "%";
+      span.style.animationDelay = (Math.random() * 0.25) + "s";
+      box.appendChild(span);
+      setTimeout(() => span.remove(), 1450);
+    }
+  }
+
+  function openFieldGuide() {
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("guide-screen").classList.remove("hidden");
+  }
+
+  function backToStart() {
+    document.getElementById("guide-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+  }
+
+  function toggleCheatSheet() {
+    document.getElementById("cheat-drawer").classList.toggle("hidden");
+  }
+
+  function startGame(diffKey) {
+    const config = DIFFICULTIES[diffKey];
+    const topics = ["Cell Structure", "Cell Function", "Cell Membranes", "Membrane Transport"];
+    const selectedScenarios = [];
+    topics.forEach(t => {
+      const matches = shuffle(SCENARIOS.filter(s => s.topic === t));
+      selectedScenarios.push(...matches.slice(0, 2));
+    });
+
+    const initStats = {};
+    topics.forEach(t => {
+      initStats[t] = { correct: 0, total: 2 };
+    });
+
+    const orderedRounds = diffKey === "easy" ? selectedScenarios : shuffle(selectedScenarios);
+
+    state = {
+      diffKey,
+      roundIndex: 0,
+      roundsList: orderedRounds.slice(0, config.rounds),
+      hearts: 3,
+      glucose: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      topicStats: initStats,
+      unlockedItems: [],
+      trophies: [],
+      freezes: 1,
+      fifties: 1,
+      fiftyUsedThisRound: false,
+      selectedStep1: null,
+      selectedStep2: null,
+      timeLeft: config.time,
+      maxRoundTime: config.time,
+      timerId: null,
+      roundLocked: false
+    };
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("guide-screen").classList.add("hidden");
+    document.getElementById("end-screen").classList.add("hidden");
+    document.getElementById("play-screen").classList.remove("hidden");
+    document.getElementById("cheat-drawer").classList.add("hidden");
+
+    updatePowerupUI();
+    updateLabUI();
+    loadRound();
+  }
+
+  function formatHint(item, hintMode) {
+    if (hintMode === "none") return "";
+    const text = hintMode === "short" ? item.shortHint : item.fullHint;
+    return `<span class="hint-text">${text}</span>`;
+  }
+
+  function loadRound() {
+    clearInterval(state.timerId);
+    const config = DIFFICULTIES[state.diffKey];
+    const current = state.roundsList[state.roundIndex];
+
+    state.selectedStep1 = null;
+    state.selectedStep2 = null;
+    state.roundLocked = false;
+    state.fiftyUsedThisRound = false;
+    state.timeLeft = config.time;
+    state.maxRoundTime = config.time;
+
+    updateHUD();
+    updatePowerupUI();
+    document.getElementById("topic-badge").textContent = `📚 ${current.topic}`;
+
+    const faceEl = document.getElementById("cell-face");
+    faceEl.textContent = current.face;
+    faceEl.classList.remove("bounce");
+    void faceEl.offsetWidth;
+    faceEl.classList.add("bounce");
+
+    document.getElementById("crisis-title").textContent = current.title;
+    document.getElementById("crisis-desc").textContent = current.desc;
+
+    const clueEl = document.getElementById("clue-banner");
+    if (config.showClue) {
+      clueEl.classList.remove("hidden");
+      clueEl.innerHTML = `💡 <strong>Learning Clue:</strong> ${current.clue}`;
+    } else {
+      clueEl.classList.add("hidden");
+    }
+
+    // Step 1 choices
+    const s1Correct = STEP1_POOL.find(x => x.id === current.step1);
+    const s1Distractors = shuffle(STEP1_POOL.filter(x => x.id !== current.step1)).slice(0, 3);
+    const s1Choices = shuffle([s1Correct, ...s1Distractors]);
+
+    const s1Container = document.getElementById("step1-choices");
+    s1Container.innerHTML = "";
+    s1Choices.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.dataset.id = item.id;
+      btn.onclick = () => selectStep1(item.id, btn);
+      btn.innerHTML = `<span class="emoji-big">${item.emoji}</span>${item.name}${formatHint(item, config.hintMode)}`;
+      s1Container.appendChild(btn);
+    });
+
+    // Step 2 choices
+    const s2Correct = STEP2_OPTIONS.find(x => x.id === current.step2);
+    const s2Distractors = shuffle(STEP2_OPTIONS.filter(x => x.id !== current.step2)).slice(0, 3);
+    const s2Choices = shuffle([s2Correct, ...s2Distractors]);
+
+    const s2Container = document.getElementById("step2-choices");
+    s2Container.innerHTML = "";
+    s2Choices.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.dataset.id = item.id;
+      btn.onclick = () => selectStep2(item.id, btn);
+      btn.innerHTML = `<span class="emoji-big">${item.emoji}</span>${item.name}${formatHint(item, config.hintMode)}`;
+      s2Container.appendChild(btn);
+    });
+
+    const submitBtn = document.getElementById("submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.classList.remove("hidden");
+    document.getElementById("next-btn").classList.add("hidden");
+
+    const rewardPop = document.getElementById("reward-popup");
+    rewardPop.classList.add("hidden");
+    rewardPop.innerHTML = "";
+
+    const fb = document.getElementById("feedback-box");
+    fb.className = "feedback";
+    fb.textContent = "";
+
+    startTimer();
+  }
+
+  function startTimer() {
+    const bar = document.getElementById("timer-bar");
+    const label = document.getElementById("timer-label");
+    const wrap = document.getElementById("timer-wrap");
+    wrap.classList.remove("urgent-pulse");
+    bar.style.width = "100%";
+    label.textContent = state.timeLeft.toFixed(1) + "s";
+
+    state.timerId = setInterval(() => {
+      state.timeLeft -= 0.1;
+      const pct = Math.max(0, Math.min(100, (state.timeLeft / state.maxRoundTime) * 100));
+      bar.style.width = pct + "%";
+      label.textContent = Math.max(0, state.timeLeft).toFixed(1) + "s";
+
+      if (state.timeLeft <= 6 && state.timeLeft > 0) {
+        wrap.classList.add("urgent-pulse");
+      } else {
+        wrap.classList.remove("urgent-pulse");
+      }
+
+      if (state.timeLeft <= 0) {
+        clearInterval(state.timerId);
+        wrap.classList.remove("urgent-pulse");
+        handleTimeout();
+      }
+    }, 100);
+  }
+
+  function useTimeFreeze() {
+    if (state.roundLocked || state.freezes <= 0) return;
+    state.freezes -= 1;
+    state.timeLeft += 10;
+    state.maxRoundTime = Math.max(state.maxRoundTime, state.timeLeft);
+    updatePowerupUI();
+    spawnParticles(["❄️", "⏱️", "✨"]);
+  }
+
+  function useEliminate() {
+    if (state.roundLocked || state.fifties <= 0 || state.fiftyUsedThisRound) return;
+    const current = state.roundsList[state.roundIndex];
+    state.fifties -= 1;
+    state.fiftyUsedThisRound = true;
+
+    // Disable 2 wrong options in Step 1 and 2 wrong options in Step 2
+    const s1Wrong = shuffle(Array.from(document.querySelectorAll("#step1-choices .choice-btn"))
+      .filter(b => b.dataset.id !== current.step1)).slice(0, 2);
+    s1Wrong.forEach(b => {
+      b.disabled = true;
+      b.classList.remove("selected");
+      if (state.selectedStep1 === b.dataset.id) state.selectedStep1 = null;
+    });
+
+    const s2Wrong = shuffle(Array.from(document.querySelectorAll("#step2-choices .choice-btn"))
+      .filter(b => b.dataset.id !== current.step2)).slice(0, 2);
+    s2Wrong.forEach(b => {
+      b.disabled = true;
+      b.classList.remove("selected");
+      if (state.selectedStep2 === b.dataset.id) state.selectedStep2 = null;
+    });
+
+    checkReady();
+    updatePowerupUI();
+    spawnParticles(["🎯", "💡", "✨"]);
+  }
+
+  function updatePowerupUI() {
+    document.getElementById("count-freeze").textContent = state.freezes;
+    document.getElementById("count-fifty").textContent = state.fifties;
+    document.getElementById("btn-freeze").disabled = state.roundLocked || state.freezes <= 0;
+    document.getElementById("btn-fifty").disabled = state.roundLocked || state.fifties <= 0 || state.fiftyUsedThisRound;
+  }
+
+  function updateLabUI() {
+    const labEl = document.getElementById("lab-icons");
+    if (state.unlockedItems.length === 0) {
+      labEl.textContent = "🧫 (Rescue rounds to build your cell!)";
+    } else {
+      labEl.textContent = state.unlockedItems.map(i => i.icon).join(" ");
+    }
+  }
+
+  function selectStep1(id, btnEl) {
+    if (state.roundLocked || btnEl.disabled) return;
+    state.selectedStep1 = id;
+    document.querySelectorAll("#step1-choices .choice-btn").forEach(b => b.classList.remove("selected"));
+    btnEl.classList.add("selected");
+    checkReady();
+  }
+
+  function selectStep2(id, btnEl) {
+    if (state.roundLocked || btnEl.disabled) return;
+    state.selectedStep2 = id;
+    document.querySelectorAll("#step2-choices .choice-btn").forEach(b => b.classList.remove("selected"));
+    btnEl.classList.add("selected");
+    checkReady();
+  }
+
+  function checkReady() {
+    document.getElementById("submit-btn").disabled = !(state.selectedStep1 && state.selectedStep2);
+  }
+
+  function lockChoices() {
+    state.roundLocked = true;
+    clearInterval(state.timerId);
+    document.getElementById("timer-wrap").classList.remove("urgent-pulse");
+    document.querySelectorAll(".choice-btn").forEach(b => (b.disabled = true));
+    document.getElementById("submit-btn").classList.add("hidden");
+    document.getElementById("next-btn").classList.remove("hidden");
+    updatePowerupUI();
+  }
+
+  function grantRoundRewards(current, isSpeedy) {
+    const rewardsList = [];
+
+    // 1. Unlock the organelle / cellular part in My Cell Lab
+    if (!state.unlockedItems.some(x => x.name === current.rewardName)) {
+      state.unlockedItems.push({ icon: current.rewardIcon, name: current.rewardName });
+      rewardsList.push(`${current.rewardIcon} Unlocked: <strong>${current.rewardName}</strong>`);
+    }
+    updateLabUI();
+
+    // 2. Speed reward if answered with > 50% time remaining
+    if (isSpeedy) {
+      if (state.streak % 2 === 1) {
+        state.freezes += 1;
+        rewardsList.push(`❄️ Speed Bonus: <strong>+1 Time Freeze Power-Up</strong>`);
+      } else {
+        state.fifties += 1;
+        rewardsList.push(`🎯 Speed Bonus: <strong>+1 50/50 Hint Power-Up</strong>`);
+      }
+      if (!state.trophies.includes("⚡ Lightning Biologist")) {
+        state.trophies.push("⚡ Lightning Biologist");
+      }
+    }
+
+    // 3. Streak milestone rewards
+    if (state.streak === 3) {
+      if (state.hearts < 3) {
+        state.hearts += 1;
+        rewardsList.push(`💖 3-Streak Bonus: <strong>+1 Heart Restored!</strong>`);
+      } else {
+        state.glucose += 100;
+        rewardsList.push(`🔥 3-Streak Bonus: <strong>+100 Extra Glucose!</strong>`);
+      }
+      if (!state.trophies.includes("🔥 3x Combo Hero")) {
+        state.trophies.push("🔥 3x Combo Hero");
+      }
+    } else if (state.streak === 5) {
+      state.glucose += 200;
+      rewardsList.push(`👑 5-Streak Mega Reward: <strong>+200 Royal Glucose!</strong>`);
+      if (!state.trophies.includes("👑 Unstoppable Cell Master")) {
+        state.trophies.push("👑 Unstoppable Cell Master");
+      }
+    }
+
+    updatePowerupUI();
+    return rewardsList;
+  }
+
+  function submitAnswer() {
+    if (state.roundLocked) return;
+    lockChoices();
+
+    const current = state.roundsList[state.roundIndex];
+    const config = DIFFICULTIES[state.diffKey];
+    const fb = document.getElementById("feedback-box");
+    const rewardPop = document.getElementById("reward-popup");
+    const faceEl = document.getElementById("cell-face");
+    const box = document.getElementById("game-box");
+
+    const isCorrect = state.selectedStep1 === current.step1 && state.selectedStep2 === current.step2;
+
+    if (isCorrect) {
+      const timeRatio = Math.max(0, state.timeLeft / state.maxRoundTime);
+      const speedBonus = Math.round(timeRatio * 60);
+      const earned = Math.round((100 + speedBonus) * config.mult);
+
+      state.glucose += earned;
+      state.correctCount += 1;
+      state.streak += 1;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+      if (state.topicStats[current.topic]) {
+        state.topicStats[current.topic].correct += 1;
+      }
+
+      const unlockedRewards = grantRoundRewards(current, timeRatio >= 0.5);
+
+      faceEl.textContent = "🥳";
+      spawnParticles(["🍬", "🎉", current.rewardIcon, "⚡"]);
+
+      rewardPop.classList.remove("hidden");
+      rewardPop.innerHTML = `🎁 <strong>Rewards Earned (+${earned} 🍬 Glucose):</strong> ${unlockedRewards.join(" &nbsp;•&nbsp; ")}`;
+
+      fb.className = "feedback good";
+      fb.innerHTML = `✅ Awesome Rescue! ${current.explanation}`;
+    } else {
+      state.hearts -= 1;
+      state.streak = 0;
+      faceEl.textContent = "😵";
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+
+      fb.className = "feedback bad";
+      fb.innerHTML = `❌ Not quite! (-1 ❤️ &amp; Streak Reset) Here is why:<br>${current.explanation}`;
+    }
+
+    updateHUD(true);
+    checkEndOrNextButton();
+  }
+
+  function handleTimeout() {
+    if (state.roundLocked) return;
+    lockChoices();
+
+    const current = state.roundsList[state.roundIndex];
+    state.hearts -= 1;
+    state.streak = 0;
+
+    const box = document.getElementById("game-box");
+    box.classList.remove("shake");
+    void box.offsetWidth;
+    box.classList.add("shake");
+
+    document.getElementById("cell-face").textContent = "⏰";
+    const fb = document.getElementById("feedback-box");
+    fb.className = "feedback bad";
+    fb.innerHTML = `⏰ Time's Up! (-1 ❤️) Here is the answer:<br>${current.explanation}`;
+
+    updateHUD(true);
+    checkEndOrNextButton();
+  }
+
+  function checkEndOrNextButton() {
+    const nextBtn = document.getElementById("next-btn");
+    const isLastRound = state.roundIndex + 1 >= state.roundsList.length;
+    nextBtn.textContent = (state.hearts <= 0 || isLastRound) ? "Open Final Trophy Chest 🏆" : "Next Round ➡️";
+  }
+
+  function nextRound() {
+    const isLastRound = state.roundIndex + 1 >= state.roundsList.length;
+    if (state.hearts <= 0 || isLastRound) {
+      showEndScreen();
+    } else {
+      state.roundIndex += 1;
+      loadRound();
+    }
+  }
+
+  function updateHUD(roundCompleted = false) {
+    const totalRounds = state.roundsList.length;
+    const completed = roundCompleted ? state.roundIndex + 1 : state.roundIndex;
+
+    const heartsDisplay = "❤️".repeat(Math.max(0, state.hearts)) + "🖤".repeat(Math.max(0, 3 - state.hearts));
+    document.getElementById("hearts").textContent = heartsDisplay;
+    document.getElementById("streak-badge").textContent = `🔥 Streak: ${state.streak}`;
+    document.getElementById("glucose-label").textContent = `🍬 Glucose: ${state.glucose}`;
+
+    document.getElementById("progress-text").textContent = `Round ${Math.min(state.roundIndex + 1, totalRounds)} of ${totalRounds}`;
+    document.getElementById("progress-bar").style.width = `${(completed / totalRounds) * 100}%`;
+
+    const maxPossibleGlucose = totalRounds * 160;
+    const fuelPct = Math.min(100, Math.round((state.glucose / maxPossibleGlucose) * 100));
+    document.getElementById("glucose-meter-text").textContent = `Cell Power Level: ${fuelPct}%`;
+    document.getElementById("glucose-bar").style.width = `${fuelPct}%`;
+  }
+
+  function showEndScreen() {
+    clearInterval(state.timerId);
+    document.getElementById("play-screen").classList.add("hidden");
+    document.getElementById("end-screen").classList.remove("hidden");
+
+    const totalRounds = state.roundsList.length;
+    const won = state.hearts > 0;
+
+    if (won) {
+      if (!state.trophies.includes("🧬 Certified Cell Defender")) {
+        state.trophies.push("🧬 Certified Cell Defender");
+      }
+      if (state.correctCount === totalRounds && !state.trophies.includes("🌟 100% Perfect Scientist")) {
+        state.trophies.push("🌟 100% Perfect Scientist");
+      }
+      spawnParticles(["🏆", "🎉", "🍬", "🧬", "⚡"]);
+    }
+
+    document.getElementById("end-emoji").textContent = won ? "🏆🧬🎉" : "💪🧫";
+    document.getElementById("end-title").textContent = won ? "Cell Rescued & Upgraded!" : "Good Practice Run!";
+    document.getElementById("end-subtitle").textContent = won
+      ? "You beat the clock, built up your Cell Lab, and earned science trophies!"
+      : "Check out the rewards you unlocked below and play again to collect the full set!";
+
+    const topicLines = Object.entries(state.topicStats)
+      .map(([topic, stat]) => `<li><strong>${topic}:</strong> ${stat.correct} / ${stat.total}</li>`)
+      .join("");
+
+    const labSummary = state.unlockedItems.length > 0
+      ? state.unlockedItems.map(i => `<span class="trophy-chip">${i.icon} ${i.name}</span>`).join("")
+      : "<span>None yet — rescue a round to unlock cell parts!</span>";
+
+    const trophySummary = state.trophies.length > 0
+      ? state.trophies.map(t => `<span class="trophy-chip">${t}</span>`).join("")
+      : "<span>Play again to earn trophies!</span>";
+
+    document.getElementById("end-summary").innerHTML = `
+      <div><strong>Mode:</strong> ${DIFFICULTIES[state.diffKey].label}</div>
+      <div><strong>Rounds Rescued:</strong> ${state.correctCount} / ${totalRounds} &nbsp;|&nbsp; <strong>Best Streak:</strong> 🔥 ${state.bestStreak}</div>
+      <div><strong>Total Glucose Earned:</strong> 🍬 ${state.glucose} units</div>
+      <div style="margin-top: 8px;"><strong>🧬 Cell Lab Upgrades Unlocked:</strong><div class="badges-shelf">${labSummary}</div></div>
+      <div style="margin-top: 8px;"><strong>🏆 Trophies Won:</strong><div class="badges-shelf">${trophySummary}</div></div>
+      <div style="margin-top: 8px;"><strong>Topic Breakdown:</strong><ul style="margin: 4px 0 0; padding-left: 20px;">${topicLines}</ul></div>
+    `;
+  }
+
+  function resetToStart() {
+    clearInterval(state.timerId);
+    document.getElementById("end-screen").classList.add("hidden");
+    document.getElementById("play-screen").classList.add("hidden");
+    document.getElementById("guide-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
